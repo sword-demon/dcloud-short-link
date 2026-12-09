@@ -35,7 +35,7 @@ public class MyBatisPlusGenerator {
                 .setDriverName("com.mysql.cj.jdbc.Driver")
                 .setUrl("jdbc:mysql://127.0.0.1:33306/dcloud_account?useSSL=false&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai")
                 .setUsername("root")
-                .setPassword("52bd6f64019c3e0f84ce9bcbbba4ce07");
+                .setPassword(System.getenv("MYSQL_ROOT_PASSWORD"));
 
         // 策略配置
         StrategyConfig stConfig = new StrategyConfig();
