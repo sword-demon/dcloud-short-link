@@ -1,0 +1,23 @@
+server:
+  port: 8002
+
+spring:
+  application:
+    name: dcloud-data # 应用名称
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:${NACOS_PORT:8848}
+        username: nacos
+        password: nacos
+
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://127.0.0.1:${MYSQL_PORT:33306}/dcloud_account?useSSL=false&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+#    username: root
+#    password: ${MYSQL_ROOT_PASSWORD}
+
+# 配置 mybatis-plus 查看日志
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
