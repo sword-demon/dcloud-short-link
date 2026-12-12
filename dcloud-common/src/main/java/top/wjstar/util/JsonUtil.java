@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import lombok.extern.slf4j.Slf4j;
 
 import java.text.SimpleDateFormat;
 import java.util.Collections;
@@ -15,6 +16,7 @@ import java.util.List;
 /**
  * @author wxvirus
  */
+@Slf4j
 public class JsonUtil {
 
     private static final ObjectMapper mapper = new ObjectMapper();
@@ -48,7 +50,7 @@ public class JsonUtil {
         try {
             jsonStr = mapper.writeValueAsString(obj);
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            log.error("对象转换为 JSON 字符串失败", e);
         }
         return jsonStr;
     }
@@ -66,7 +68,7 @@ public class JsonUtil {
         try {
             obj = mapper.readValue(jsonStr, beanType);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("JSON 字符串转换为对象失败", e);
         }
         return obj;
     }
@@ -84,7 +86,7 @@ public class JsonUtil {
         try {
             return mapper.readValue(jsonData, javaType);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("JSON 字符串转换为对象列表失败", e);
         }
         return Collections.emptyList();
     }
@@ -100,7 +102,7 @@ public class JsonUtil {
         try {
             byteArr = mapper.writeValueAsBytes(obj);
         } catch (JsonProcessingException e) {
-            e.printStackTrace();
+            log.error("对象转换为 JSON 字节数组失败", e);
         }
         return byteArr;
     }
@@ -118,7 +120,7 @@ public class JsonUtil {
         try {
             obj = mapper.readValue(byteArr, beanType);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("JSON 字节数组转换为对象失败", e);
         }
         return obj;
     }

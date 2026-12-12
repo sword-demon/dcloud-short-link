@@ -2,6 +2,7 @@ package top.wjstar.util;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
@@ -86,11 +87,8 @@ public class TimeUtil {
      * @return
      */
     public static Integer getRemainSecondsOneDay(Date currentDate) {
-        LocalDateTime midnight = LocalDateTime.ofInstant(currentDate.toInstant(),
-                        ZoneId.systemDefault()).plusDays(1).withHour(0).withMinute(0)
-                .withSecond(0).withNano(0);
-        LocalDateTime currentDateTime = LocalDateTime.ofInstant(currentDate.toInstant(),
-                ZoneId.systemDefault());
+        ZonedDateTime currentDateTime = currentDate.toInstant().atZone(DEFAULT_ZONE_ID);
+        ZonedDateTime midnight = currentDateTime.plusDays(1).truncatedTo(ChronoUnit.DAYS);
         long seconds = ChronoUnit.SECONDS.between(currentDateTime, midnight);
         return (int) seconds;
     }
