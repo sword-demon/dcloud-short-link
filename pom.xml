@@ -16,6 +16,7 @@
         <module>dcloud-gateway</module>
         <module>dcloud-link</module>
         <module>dcloud-shop</module>
+        <module>dcloud-generator</module>
     </modules>
 
     <properties>

@@ -13,6 +13,7 @@
 | `dcloud-data` | 数据可视化服务 |
 | `dcloud-shop` | 流量包商品 + 支付微服务 |
 | `dcloud-app` | Flink + Kafka 实时计算 |
+| `dcloud-generator` | 开发期 MyBatis-Plus 代码生成工具（不参与部署） |
 
 ## 技术栈
 
